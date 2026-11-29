@@ -15,13 +15,6 @@
                         :key="`${i}:${j}`"
                         class="square"
                         :title="cell.description"
-                        @click="updateCell(cell, i, j, true)"
-                        @contextmenu="
-                            (e) => {
-                                e.preventDefault();
-                                updateCell(cell, i, j);
-                            }
-                        "
                     >
                         <div
                             v-for="color in calculateBgColorStyles(cell)"
@@ -46,7 +39,6 @@
 <script setup lang="ts">
     import { computed, onMounted, ref, useTemplateRef } from 'vue';
     import type { HostBingoCell } from '../../../../../bingothon-layouts/schemas';
-    import goals from '../../../../../bingothon-layouts/static/hostBingo.json';
     import { hostingBingoboard } from '../../../browser_shared/replicants';
     import CellTextFit from '../helpers/textFits/cellTextFit.vue';
     import { translatePercent } from './util';
@@ -90,51 +82,6 @@
             });
         }
         return newColors;
-    }
-
-    defineExpose({ resetBoard });
-
-    function resetBoard() {
-        if (hostingBingoboard) {
-            hostingBingoboard.data = toColumns(goals);
-            hostingBingoboard.save();
-        }
-    }
-
-    function updateCell(cell: HostBingoCell, col: number, row: number, primaryClick?: boolean) {
-        if (!hostingBingoboard?.data) return;
-        if (props.isRestream) {
-            if (primaryClick) {
-                hostingBingoboard.data[col][row] = {
-                    ...cell,
-                    markedRestream1: !cell.markedRestream1
-                };
-            } else {
-                hostingBingoboard.data[col][row] = {
-                    ...cell,
-                    markedRestream2: !cell.markedRestream2
-                };
-            }
-        } else {
-            hostingBingoboard.data[col][row] = {
-                ...cell,
-                marked: !cell.marked
-            };
-        }
-        hostingBingoboard.save();
-    }
-
-    function toColumns(goals: { goal: string; description: string }[]): HostBingoCell[][] {
-        const result = [];
-        for (let i = 0; i < 5; i++) {
-            const cur: HostBingoCell[] = [];
-            for (let j = 0; j < 5; j++) {
-                const goal = goals[i * 5 + j];
-                cur.push({ ...goal, marked: false, markedRestream1: false, markedRestream2: false });
-            }
-            result.push(cur);
-        }
-        return result;
     }
 
     const skewAngle = ref(1);

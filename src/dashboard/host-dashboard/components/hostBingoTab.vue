@@ -11,63 +11,13 @@
         </div>
 
         <div class="grid-col control-panel">
-            <QBtn
-                color="negative"
-                icon="delete"
-                label="Reset Board"
-                @click="showResetDialog = true"
-            />
             <div class="legend-entry red-legend">Red = Bingothon</div>
-            <div class="legend-entry blue-legend">Blue = Nitro (Restream, left click)</div>
+            <div class="legend-entry blue-legend">Blue = Nitro (Restream)</div>
         </div>
-        <QDialog
-            v-model="showResetDialog"
-            persistent
-            seamless
-        >
-            <QCard style="min-width: 350px">
-                <QCardSection class="row items-center">
-                    <QAvatar
-                        icon="warning"
-                        color="negative"
-                        text-color="white"
-                    />
-                    <span class="q-ml-sm text-weight-bold text-h6">Reset Bingo Board?</span>
-                </QCardSection>
-
-                <QCardSection class="q-pt-none">
-                    Are you sure you want to clear the entire board? This action cannot be undone.
-                </QCardSection>
-
-                <QCardActions
-                    align="right"
-                    class="text-primary"
-                >
-                    <QBtn
-                        v-close-popup
-                        flat
-                        label="Cancel"
-                        color="grey-7"
-                    />
-                    <QBtn
-                        v-close-popup
-                        flat
-                        label="Yes, Reset"
-                        color="negative"
-                        @click="resetBoard"
-                    />
-                </QCardActions>
-            </QCard>
-        </QDialog>
     </div>
 </template>
 <script setup lang="ts">
-    import { ref, useTemplateRef } from 'vue';
     import HostBingoBoard from '../../../graphics/components/bingoboard/hostBingoBoard.vue';
-
-    interface HostBingoBoardInstance {
-        resetBoard: () => void;
-    }
 
     withDefaults(
         defineProps<{
@@ -79,14 +29,6 @@
             isRestream: false
         }
     );
-
-    const boardComponentRef = useTemplateRef<HostBingoBoardInstance>('boardComponent');
-    const showResetDialog = ref(false);
-
-    function resetBoard() {
-        if (!boardComponentRef.value) return;
-        boardComponentRef.value.resetBoard();
-    }
 </script>
 
 <style scoped>
