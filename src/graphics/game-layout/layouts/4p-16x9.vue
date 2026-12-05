@@ -34,7 +34,7 @@
             id="discord-voice"
             :icon-height-px="40"
             :name-width-px="120"
-            :max-user-count="3"
+            :max-user-count="5"
             voice-highlight-color="var(--discord-voice-highlight-color)"
         ></DiscordDisplay>
         <SponsorLogoRotation
