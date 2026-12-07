@@ -317,7 +317,7 @@
     });
 </script>
 
-<style>
+<style scoped>
     @import '../shared/medals/medals.css';
 
     .PlayerInfoBox {
@@ -464,7 +464,7 @@
     .fade-leave-active {
         transition: opacity 1s;
     }
-    .fade-enter,
+    .fade-enter-from,
     .fade-leave-to {
         opacity: 0;
     }

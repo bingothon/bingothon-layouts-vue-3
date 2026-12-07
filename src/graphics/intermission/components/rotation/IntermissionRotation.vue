@@ -1,6 +1,9 @@
 <template>
     <div id="Rotation">
-        <transition name="fade">
+        <transition
+            name="fade"
+            mode="out-in"
+        >
             <component
                 :is="currentComponent"
                 :next-runs="nextRuns"
@@ -69,7 +72,7 @@
     }
 </script>
 
-<style>
+<style scoped>
     #Rotation {
         position: absolute;
     }
@@ -77,7 +80,7 @@
     .fade-leave-active {
         transition: opacity 1s;
     }
-    .fade-enter,
+    .fade-enter-from,
     .fade-leave-to {
         opacity: 0;
     }
